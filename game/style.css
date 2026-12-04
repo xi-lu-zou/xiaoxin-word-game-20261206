@@ -1,0 +1,76 @@
+/* Word Train — warm paper + rail-yard colours, big readable type. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #fdf6e3; color: #2b2118; min-height: 100vh;
+}
+#app { max-width: 960px; margin: 0 auto; padding: 20px 18px 40px; }
+.hidden { display: none !important; }
+
+.topbar { text-align: center; margin-bottom: 18px; }
+.topbar h1 { font-size: 44px; margin: 0; letter-spacing: 1px; }
+.tagline { margin: 4px 0 0; color: #7a5c2e; font-size: 17px; }
+
+.panel {
+  background: #fffdf5; border: 3px solid #2b2118; border-radius: 14px;
+  padding: 22px 24px; box-shadow: 6px 6px 0 #2b2118; margin-bottom: 18px;
+}
+.panel h2 { margin: 0 0 10px; font-size: 26px; }
+.panel ol { font-size: 18px; line-height: 1.65; margin: 0 0 14px 22px; }
+
+.cats { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 16px; }
+.cat-btn {
+  font-size: 16px; padding: 10px 14px; border: 2px solid #2b2118; border-radius: 999px;
+  background: #ffe9a8; color: #2b2118; cursor: pointer; font-weight: 600;
+}
+.cat-btn:hover { background: #ffd76a; }
+.big {
+  font-size: 19px; font-weight: 700; padding: 12px 22px; border: 3px solid #2b2118;
+  border-radius: 10px; background: #ff8c42; color: #fff; cursor: pointer;
+  box-shadow: 3px 3px 0 #2b2118;
+}
+.big:hover { background: #f07a2e; }
+.big:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #2b2118; }
+.hint { color: #7a5c2e; font-size: 14px; margin: 12px 0 0; }
+
+.hud { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+.hud-item {
+  flex: 1 1 120px; background: #eef6ff; border: 2px solid #2b2118; border-radius: 10px;
+  padding: 8px 12px; text-align: center;
+}
+.hud-item .label { display: block; font-size: 13px; color: #5b6b7a; text-transform: uppercase; letter-spacing: 1px; }
+.hud-item .value { display: block; font-size: 26px; font-weight: 800; }
+#hud-time.urgent { color: #d21f1f; }
+
+.need { font-size: 22px; font-weight: 700; text-align: center; margin: 6px 0 14px; }
+.need-letter {
+  display: inline-block; min-width: 52px; padding: 4px 10px; background: #2b2118; color: #ffe9a8;
+  border-radius: 10px; font-size: 30px;
+}
+
+.train {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  background: #f3e9d2; border: 2px dashed #b09a6a; border-radius: 12px;
+  padding: 14px; min-height: 74px; margin-bottom: 14px;
+}
+.train:empty::after { content: "Your train will grow here — one car per word."; color: #8a7a5c; font-size: 15px; }
+.car {
+  background: #7ec850; border: 2px solid #2b2118; border-radius: 8px;
+  padding: 8px 12px; font-size: 19px; font-weight: 700; color: #17310a;
+}
+.car.engine { background: #ff8c42; color: #fff; }
+.link { font-size: 22px; font-weight: 800; color: #7a5c2e; }
+
+#guess-form { display: flex; gap: 10px; margin-bottom: 10px; }
+#guess {
+  flex: 1; font-size: 22px; padding: 12px 14px; border: 3px solid #2b2118;
+  border-radius: 10px; background: #fff;
+}
+#guess:focus { outline: 3px solid #7ec850; }
+.feedback { font-size: 18px; font-weight: 600; min-height: 26px; margin: 6px 0; }
+.feedback.good { color: #1e7a1e; }
+.feedback.bad { color: #c01f1f; }
+.used-line { color: #7a5c2e; font-size: 15px; margin: 4px 0 0; }
+
+.final-score { font-size: 30px; font-weight: 800; }
+.foot { text-align: center; color: #8a7a5c; font-size: 13px; }
